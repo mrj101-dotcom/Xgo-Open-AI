@@ -1,1 +1,16 @@
-{"api_key":"","endpoint":"","history_limit":20,"model":"llama3.2","ollama_url":"http://localhost:11434","temperature":0.7}
+{
+  "api_key": "",
+  "endpoint": "",
+  "gemini": {
+    "api_key": "",
+    "endpoint": "https://generativelanguage.googleapis.com/v1beta",
+    "model": "gemini-3.8-flash",
+    "pro_model": "gemini-3-pro"
+  },
+  "history_limit": 20,
+  "model": "llama3.2",
+  "ollama_url": "http://localhost:11434",
+  "temperature": 0.7,
+  "timeout": 60,
+  "version": "1.3.2"
+}

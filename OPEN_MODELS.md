@@ -29,16 +29,43 @@ Ollama is a free tool that downloads and runs open models on your computer.
 ```bash
 ollama pull llama3.2      # small, fast, good starting point
 ollama pull mistral       # another popular general model
-ollama pull phi4          # Microsoft's small model (if available)
+ollama pull phi3          # Microsoft's small model (if available)
 ollama list               # see what you have downloaded
 ```
 
-### Run the assistant against it
+### Switch models, temperature, history and timeout
 
 ```bash
 python3 open_ai.py --ollama
 python3 open_ai.py --ollama --model mistral
+python3 open_ai.py --ollama --model phi3
+python3 open_ai.py --ollama --model llama3.2 --temperature 0.3
+python3 open_ai.py --ollama --model mistral --history-limit 50
+python3 open_ai.py --ollama --model llama3.2 --timeout 30
 ```
+
+- `--model` — which model to talk to. Pull it first with
+  `ollama pull <name>`. Examples: `llama3.2`, `mistral`, `phi3`.
+- `--temperature 0.0-2.0` (default 0.7) — lower is more focused,
+  higher is more varied.
+- `--history-limit 2-100` (default 20) — how much conversation
+  history is kept and sent with each question. Longer history
+  gives the model more context, but uses more of its context
+  window; 100 is the maximum.
+- `--timeout N` (default 60s) — how long to wait for a reply
+  before giving up. Connection timeout is always 10s.
+
+### Summarise a file
+
+```bash
+python3 open_ai.py --file notes.txt
+python3 open_ai.py --ollama --file notes.txt --model llama3.2
+python3 open_ai.py --file notes.txt --message "What are the three main points?"
+```
+
+Demo mode gives a canned summary note (line/word counts and a
+preview) — it is not a real summary. Live mode sends the file text
+(up to 20,000 characters) to the model with your question.
 
 ### What you need for local models
 
@@ -72,6 +99,22 @@ python3 open_ai.py --endpoint https://example.com/v1 --model your-model-name
 
 Never put a real key in source code, in a screenshot, or in a shared file.
 Costs are whatever that provider charges you.
+
+## Speed
+
+- Demo mode is instant — no network, no artificial delays.- Live mode speed depends on the model and the buyer's computer
+  or endpoint. Small local models (llama3.2, phi3) reply faster;
+  large models are slower, and hosted endpoints depend on that
+  provider. The default request timeout is 60s (connection 10s),
+  changeable with `--timeout N`.
+- This pack does not claim to be faster than ChatGPT / Grok.
+
+## Quad mode
+
+See QUAD.md. In short: `--quad` gives 4 perspectives (plan, list,
+draft, explain) in demo mode. In live mode it is still one model
+call — 4 live perspectives means 4 separate calls, with 4x the
+compute. No 4x speed or capability claim.
 
 ## Honest limits — read this before you buy
 
